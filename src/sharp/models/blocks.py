@@ -6,7 +6,7 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, Optional
 
 import torch
 from torch import nn
@@ -57,7 +57,7 @@ class ResidualBlock(nn.Module):
     which can be further customized via factory functions.
     """
 
-    def __init__(self, residual: nn.Module, shortcut: nn.Module | None = None) -> None:
+    def __init__(self, residual: nn.Module, shortcut: Optional[nn.Module] = None) -> None:
         """Initialize ResidualBlock."""
         super().__init__()
         self.residual = residual
@@ -76,8 +76,8 @@ class ResidualBlock(nn.Module):
 def residual_block_2d(
     dim_in: int,
     dim_out: int,
-    dim_hidden: int | None = None,
-    actvn: nn.Module | None = None,
+    dim_hidden: Optional[int] = None,
+    actvn: Optional[nn.Module] = None,
     norm_type: NormLayerName = "noop",
     norm_num_groups: int = 8,
     dilation: int = 1,

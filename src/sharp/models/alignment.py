@@ -7,6 +7,7 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 from __future__ import annotations
 
 import math
+from typing import Optional
 
 import torch
 import torch.nn.functional as F
@@ -20,8 +21,8 @@ from .params import AlignmentParams
 
 
 def create_alignment(
-    params: AlignmentParams, depth_decoder_dim: int | None = None
-) -> nn.Module | None:
+    params: AlignmentParams, depth_decoder_dim: Optional[int] = None
+) -> Optional[nn.Module]:
     """Create depth alignment."""
     if depth_decoder_dim is None:
         raise ValueError("Requires depth_decoder_dim for LearnedAlignment.")

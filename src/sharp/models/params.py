@@ -5,7 +5,7 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 """
 
 import dataclasses
-from typing import Literal
+from typing import Literal, Optional
 
 import sharp.utils.math as math_utils
 from sharp.models.blocks import NormLayerName, UpsamplingMode
@@ -109,7 +109,7 @@ class MonodepthParams:
     patch_encoder_preset: ViTPreset = "dinov2l16_384"
     image_encoder_preset: ViTPreset = "dinov2l16_384"
 
-    checkpoint_uri: str | None = None
+    checkpoint_uri: Optional[str] = None
     unfreeze_patch_encoder: bool = False
     unfreeze_image_encoder: bool = False
     unfreeze_decoder: bool = False
